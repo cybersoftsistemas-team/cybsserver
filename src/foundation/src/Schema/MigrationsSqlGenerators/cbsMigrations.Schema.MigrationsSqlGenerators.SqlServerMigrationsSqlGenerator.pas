@@ -9,6 +9,7 @@ uses
   cbsMigrations.Contracts.Migrations.Operations.AlterColumnOperation,
   cbsMigrations.Contracts.Migrations.Operations.ColumnOperation,
   cbsMigrations.Contracts.Migrations.Operations.CreateIndexOperation,
+  cbsMigrations.Contracts.Migrations.Operations.CreateSequenceOperation,
   cbsMigrations.Contracts.Migrations.Operations.CreateTableOperation,
   cbsMigrations.Contracts.Migrations.Operations.DropDefaultConstraintOperation,
   cbsMigrations.Contracts.Migrations.Operations.EnsureSchemaOperation,
@@ -25,10 +26,12 @@ type
     procedure DefaultValue(const ADefaultValueSql: string; const ABuilder: IMigrationCommandListBuilder); override;
     procedure Generate(const AOperation: IAddDefaultConstraintOperation; const ABuilder: IMigrationCommandListBuilder); overload; override;
     procedure Generate(const AOperation: IAlterColumnOperation; const ABuilder: IMigrationCommandListBuilder); overload; override;
+    procedure Generate(const AOperation: ICreateSequenceOperation; const ABuilder: IMigrationCommandListBuilder); overload; override;
     procedure Generate(const AOperation: IDropDefaultConstraintOperation; const ABuilder: IMigrationCommandListBuilder); overload; override;
     procedure Generate(const AOperation: IEnsureSchemaOperation; const ABuilder: IMigrationCommandListBuilder); overload; override;
     procedure Generate(const AOperation: IRenameColumnOperation; const ABuilder: IMigrationCommandListBuilder); overload; override;
     procedure IndexOptions(const AOperation: ICreateIndexOperation; const ABuilder: IMigrationCommandListBuilder); override;
+    procedure SequenceOptions(const AOperation: ICreateSequenceOperation; const ABuilder: IMigrationCommandListBuilder); override;
   end;
 
 implementation
@@ -175,6 +178,28 @@ begin
   EndStatement(ABuilder);
 end;
 
+procedure TSqlServerMigrationsSqlGenerator.Generate(const AOperation: ICreateSequenceOperation; const ABuilder: IMigrationCommandListBuilder);
+begin
+  ABuilder
+   .Append('CREATE SEQUENCE')
+   .Append(' ')
+   .Append(DelimitIdentifier(AOperation.Schema))
+   .Append(' ')
+   .Append('_sequence')
+   .Append(' ')
+   .Append('AS')
+   .Append(' ')
+   .Append(if not AOperation.&Type.Trim.IsEmpty then AOperation.&Type.Trim else 'BIGINT')
+   .Append(' ')
+   .Append('START WITH')
+   .Append(' ')
+   .Append(AOperation.StartValue.ToString)
+   .Append(' ');
+  SequenceOptions(AOperation, ABuilder);
+  ABuilder.AppendLine(StatementTerminator);
+  EndStatement(ABuilder);
+end;
+
 procedure TSqlServerMigrationsSqlGenerator.Generate(const AOperation: IDropDefaultConstraintOperation; const ABuilder: IMigrationCommandListBuilder);
 begin
   ABuilder
@@ -277,6 +302,44 @@ begin
      .Append(' ')
      .Append(AOperation.Filter);
   end;
+end;
+
+procedure TSqlServerMigrationsSqlGenerator.SequenceOptions(const AOperation: ICreateSequenceOperation; const ABuilder: IMigrationCommandListBuilder);
+begin
+   ABuilder
+     .Append('INCREMENT BY')
+     .Append(' ')
+     .Append(AOperation.IncrementBy.ToString)
+     .Append(' ');
+   if AOperation.MinValue.HasValue then
+   begin
+     ABuilder
+       .Append('MINVALUE')
+       .Append(' ')
+       .Append(AOperation.MinValue.Value.ToString)
+       .Append(' ');
+   end
+   else
+   begin
+     ABuilder
+       .Append('NO MINVALUE')
+       .Append(' ');
+   end;
+   if AOperation.MaxValue.HasValue then
+   begin
+     ABuilder
+       .Append('MAXVALUE')
+       .Append(' ')
+       .Append(AOperation.MaxValue.Value.ToString)
+       .Append(' ');
+   end
+   else
+   begin
+     ABuilder
+       .Append('NO MAXVALUE')
+       .Append(' ');
+   end;
+   ABuilder.Append(if AOperation.Cyclic then 'CYCLE' else 'NO CYCLE');
 end;
 
 end.

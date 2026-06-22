@@ -12,7 +12,7 @@ type
   TRegisterContainer = class(TInterfacedObject, IRegisterContainer)
   private
     FContainerList: IContainerList;
-    procedure Bind(const abstract: PTypeInfo; const AConcrete: PTypeInfo; const AShared: Boolean); overload;
+    procedure Bind(const abstract: PTypeInfo; const AConcrete: PTypeInfo; const AAlias: string; const AShared: Boolean); overload;
   public
     constructor Create;
     destructor Destroy; override;
@@ -67,27 +67,27 @@ begin
   Result := FContainerList.GetEnumerator;
 end;
 
-procedure TRegisterContainer.Bind(const abstract, AConcrete: PTypeInfo; const AShared: Boolean);
+procedure TRegisterContainer.Bind(const abstract, AConcrete: PTypeInfo; const AAlias: string; const AShared: Boolean);
 begin
   if Assigned(abstract) then
   begin
-    FContainerList[abstract] := TConcrete.Create(AConcrete, AShared);
+    FContainerList[abstract] := TConcrete.Create(AConcrete, TShared.Create(AAlias, AShared));
     Exit;
   end;
-  FContainerList[AConcrete] := TConcrete.Create(nil, AShared);
+  FContainerList[AConcrete] := TConcrete.Create(nil, TShared.Create(AAlias, AShared));
 end;
 
 procedure TRegisterContainer.Bind(const abstract: TGuid; const AConcrete: TClass; const AShared: Boolean);
 begin
   if Supports(AConcrete, abstract) then
   begin
-    Bind(GetTypInfo(abstract), AConcrete.ClassInfo, AShared);
+    Bind(GetTypInfo(abstract), AConcrete.ClassInfo, AConcrete.QualifiedClassName, AShared);
   end;
 end;
 
 procedure TRegisterContainer.Bind(const AConcrete: TClass; const AShared: Boolean);
 begin
-  Bind(nil, AConcrete.ClassInfo, AShared);
+  Bind(nil, AConcrete.ClassInfo, AConcrete.QualifiedClassName, AShared);
 end;
 
 procedure TRegisterContainer.BindIf(const abstract: TGuid; const AConcrete: TClass; const AShared: Boolean);

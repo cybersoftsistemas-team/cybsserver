@@ -106,9 +106,15 @@ class procedure TBootstrap.RegisterContainerTypes;
 begin
   for var LItem in Container do
   begin
-    var LShared := LItem.Value.Value;
-    var LRegisterType := GlobalContainer.RegisterType(LItem.Key,
-      if Assigned(LItem.Value.Key) then LItem.Value.Key else LItem.Key);
+    var LAbstract := LItem.Key;
+    var LAlias := LItem.Value.Value.Key;
+    var LConcrete := LItem.Value.Key;
+    var LShared := LItem.Value.Value.Value;
+    var LRegisterType :=
+      GlobalContainer.RegisterType(
+       LAbstract
+      ,if Assigned(LConcrete) then LConcrete else LAbstract
+      ,LAlias);
     if Assigned(LRegisterType) and LShared then
     begin
       LRegisterType.AsSingleton;

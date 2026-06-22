@@ -18,6 +18,7 @@ uses
   cbsMigrations.Contracts.Migrations.Operations.AddUniqueOperation,
   cbsMigrations.Contracts.Migrations.Operations.AlterColumnOperation,
   cbsMigrations.Contracts.Migrations.Operations.CreateIndexOperation,
+  cbsMigrations.Contracts.Migrations.Operations.CreateSequenceOperation,
   cbsMigrations.Contracts.Migrations.Operations.CreateTableOperation,
   cbsMigrations.Contracts.Migrations.Operations.DropCheckConstraintOperation,
   cbsMigrations.Contracts.Migrations.Operations.DropColumnOperation,
@@ -80,6 +81,7 @@ type
     function CreateIndex(const ATable: string; const AColumn: TIndexColumn; const AIncludeColumns: array of TIncludeColumn): ICreateIndexOperation; overload;
     function CreateIndex(const ATable: string; const AColumns: array of TIndexColumn; const AIncludeColumn: TIncludeColumn): ICreateIndexOperation; overload;
     function CreateIndex(const ATable: string; const AColumns: array of TIndexColumn; const AIncludeColumns: array of TIncludeColumn): ICreateIndexOperation; overload;
+    function CreateSequence(const AName: string; const ASchema: string): ICreateSequenceOperation;
     function CreateTable(const AName: string): ICreateTableOperation; overload;
     function CreateTable(const AName, ASchema: string): ICreateTableOperation; overload;
     function DropCheckConstraint(const AName: string): IDropCheckConstraintOperation;
@@ -116,6 +118,7 @@ uses
   cbsMigrations.Migrations.Operations.AddUniqueOperation,
   cbsMigrations.Migrations.Operations.AlterColumnOperation,
   cbsMigrations.Migrations.Operations.CreateIndexOperation,
+  cbsMigrations.Migrations.Operations.CreateSequenceOperation,
   cbsMigrations.Migrations.Operations.CreateTableOperation,
   cbsMigrations.Migrations.Operations.DropCheckConstraintOperation,
   cbsMigrations.Migrations.Operations.DropColumnOperation,
@@ -399,6 +402,15 @@ end;
 function TMigrationBuilder.CreateIndex(const ATable: string; const AColumns: array of TIndexColumn; const AIncludeColumns: array of TIncludeColumn): ICreateIndexOperation;
 begin
   Result := CreateIndex('', ATable, AColumns, AIncludeColumns);
+end;
+
+function TMigrationBuilder.CreateSequence(const AName: string; const ASchema: string): ICreateSequenceOperation;
+var
+  LOperation: ICreateSequenceOperation;
+begin
+  LOperation := TCreateSequenceOperation.Create(AName, ASchema);
+  FOperations.Add(LOperation);
+  Result := LOperation;
 end;
 
 function TMigrationBuilder.CreateIndex(const ATable: string; const AColumns: array of TIndexColumn; const AIncludeColumn: TIncludeColumn): ICreateIndexOperation;

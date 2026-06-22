@@ -9,7 +9,8 @@ uses
   Spring.Collections;
 
 type
-  TConcrete = TPair<PTypeInfo, Boolean>;
+  TShared = TPair<string, Boolean>;
+  TConcrete = TPair<PTypeInfo, TShared>;
 
   IContainerItem = TPair<PTypeInfo, TConcrete>;
   IContainerEnumerator = IEnumerator<IContainerItem>;

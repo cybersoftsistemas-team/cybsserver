@@ -194,7 +194,11 @@ contains
   cbsMigrations.Contracts.Migrations.Operations.DecimalColumnOperation in 'src\Contracts\Migrations\Operations\cbsMigrations.Contracts.Migrations.Operations.DecimalColumnOperation.pas',
   cbsMigrations.Migrations.Operations.DecimalColumnOperation in 'src\Migrations\Operations\cbsMigrations.Migrations.Operations.DecimalColumnOperation.pas',
   cbsMigrations.Contracts.Migrations.Operations.AddDecimalColumnOperation in 'src\Contracts\Migrations\Operations\cbsMigrations.Contracts.Migrations.Operations.AddDecimalColumnOperation.pas',
-  cbsMigrations.Migrations.Operations.AddDecimalColumnOperation in 'src\Migrations\Operations\cbsMigrations.Migrations.Operations.AddDecimalColumnOperation.pas';
+  cbsMigrations.Migrations.Operations.AddDecimalColumnOperation in 'src\Migrations\Operations\cbsMigrations.Migrations.Operations.AddDecimalColumnOperation.pas',
+  cbsMigrations.Contracts.Migrations.Operations.SequenceOperation in 'src\Contracts\Migrations\Operations\cbsMigrations.Contracts.Migrations.Operations.SequenceOperation.pas',
+  cbsMigrations.Migrations.Operations.SequenceOperation in 'src\Migrations\Operations\cbsMigrations.Migrations.Operations.SequenceOperation.pas',
+  cbsMigrations.Contracts.Migrations.Operations.CreateSequenceOperation in 'src\Contracts\Migrations\Operations\cbsMigrations.Contracts.Migrations.Operations.CreateSequenceOperation.pas',
+  cbsMigrations.Migrations.Operations.CreateSequenceOperation in 'src\Migrations\Operations\cbsMigrations.Migrations.Operations.CreateSequenceOperation.pas';
 
 end.
 

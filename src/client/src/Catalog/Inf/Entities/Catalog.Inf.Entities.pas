@@ -21,15 +21,15 @@ type
   TConfigEntity = class(TEntity)
   private
     FId: Integer;
-    FProductCodePattern: Nullable<string>;
-    FServiceCodePattern: Nullable<string>;
+    FProductCodePattern: string;
+    FServiceCodePattern: string;
   public
     [Column('Id', [cpPrimaryKey])]
     property Id: Integer read FId write FId;
     [Column('ProductCodePattern', [cpDontInsert])]
-    property ProductCodePattern: Nullable<string> read FProductCodePattern write FProductCodePattern;
+    property ProductCodePattern: string read FProductCodePattern write FProductCodePattern;
     [Column('ServiceCodePattern', [cpDontInsert])]
-    property ServiceCodePattern: Nullable<string> read FServiceCodePattern write FServiceCodePattern;
+    property ServiceCodePattern: string read FServiceCodePattern write FServiceCodePattern;
   end;
 
   [Entity]

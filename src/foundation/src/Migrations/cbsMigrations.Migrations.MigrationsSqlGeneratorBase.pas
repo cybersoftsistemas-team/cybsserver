@@ -21,6 +21,7 @@ uses
   cbsMigrations.Contracts.Migrations.Operations.AddUniqueOperation,
   cbsMigrations.Contracts.Migrations.Operations.AlterColumnOperation,
   cbsMigrations.Contracts.Migrations.Operations.CreateIndexOperation,
+  cbsMigrations.Contracts.Migrations.Operations.CreateSequenceOperation,
   cbsMigrations.Contracts.Migrations.Operations.CreateTableOperation,
   cbsMigrations.Contracts.Migrations.Operations.DropCheckConstraintOperation,
   cbsMigrations.Contracts.Migrations.Operations.DropColumnOperation,
@@ -78,6 +79,7 @@ type
     procedure Generate(const AOperation: IAddUniqueOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
     procedure Generate(const AOperation: IAlterColumnOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
     procedure Generate(const AOperation: ICreateIndexOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
+    procedure Generate(const AOperation: ICreateSequenceOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
     procedure Generate(const AOperation: ICreateTableOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
     procedure Generate(const AOperation: IDropCheckConstraintOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
     procedure Generate(const AOperation: IDropColumnOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
@@ -92,6 +94,7 @@ type
     procedure Generate(const AOperation: IMigrationOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual;
     procedure Generate(const AOperation: IRenameColumnOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
     procedure Generate(const AOperation: ISqlOperation; const ABuilder: IMigrationCommandListBuilder); overload; virtual; abstract;
+    procedure SequenceOptions(const AOperation: ICreateSequenceOperation; const ABuilder: IMigrationCommandListBuilder); virtual; abstract;
   public
     constructor Create;
     destructor Destroy; override;
@@ -123,6 +126,7 @@ uses
   cbsMigrations.Migrations.Operations.AddUniqueOperation,
   cbsMigrations.Migrations.Operations.AlterColumnOperation,
   cbsMigrations.Migrations.Operations.CreateIndexOperation,
+  cbsMigrations.Migrations.Operations.CreateSequenceOperation,
   cbsMigrations.Migrations.Operations.CreateTableOperation,
   cbsMigrations.Migrations.Operations.DropCheckConstraintOperation,
   cbsMigrations.Migrations.Operations.DropColumnOperation,
@@ -223,6 +227,11 @@ begin
     procedure(const G: TMigrationsSqlGeneratorBase; const O: IMigrationOperation; const B: IMigrationCommandListBuilder)
     begin
       G.Generate(TCreateIndexOperation(O), B);
+    end);
+  FGenerateActions.Add(ICreateSequenceOperation,
+    procedure(const G: TMigrationsSqlGeneratorBase; const O: IMigrationOperation; const B: IMigrationCommandListBuilder)
+    begin
+      G.Generate(TCreateSequenceOperation(O), B);
     end);
   FGenerateActions.Add(ICreateTableOperation,
     procedure(const G: TMigrationsSqlGeneratorBase; const O: IMigrationOperation; const B: IMigrationCommandListBuilder)
