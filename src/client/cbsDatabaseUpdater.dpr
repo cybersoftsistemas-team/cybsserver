@@ -7,7 +7,7 @@ program cbsDatabaseUpdater;
 uses
   System.SysUtils,
   cbsSystem.Support.Container,
-  Shared.Core.Bootstrap,
+  Shared.Core.Bootstrap in 'src\Shared\Core\Shared.Core.Bootstrap.pas',
   Shared.Dom.DatabaseUpdater.CommandLineParser in 'src\Shared\Dom\DatabaseUpdater\Shared.Dom.DatabaseUpdater.CommandLineParser.pas',
   Shared.Inf.Contracts.Services.DatabaseUpdaterService,
   Shared.Inf.Database.Connection in 'src\Shared\Inf\Database\Shared.Inf.Database.Connection.pas' {damDb: TDataModule};

@@ -17,6 +17,10 @@ type
 
 implementation
 
+uses
+{PROJECT}
+  Shared.Inf.Database.Context;
+
 { CreateTelecomSchema }
 
 procedure CreateTelecomSchema.Up(const ASchema: IMigrationBuilder);
@@ -27,6 +31,11 @@ end;
 procedure CreateTelecomSchema.Down(const ASchema: IMigrationBuilder);
 begin
   ASchema.DropSchema(SchemaName);
+end;
+
+initialization
+begin
+  RegisterMigration(TDbContext, CreateTelecomSchema);
 end;
 
 end.

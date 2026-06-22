@@ -39,7 +39,7 @@ end;
 
 function TDataStorage.GetProgramDataConfigPath: string;
 begin
-  Result := TPath.Combine(TPath.GetPublicPath, '.cybersoft', 'config');
+  Result := TPath.Combine(TPath.GetPublicPath, '.cybersoft', 'settings');
   if not DirectoryExists(Result) then
   begin
     ForceDirectories(Result);

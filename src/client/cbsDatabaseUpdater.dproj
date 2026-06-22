@@ -226,6 +226,7 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
+        <DCCReference Include="src\Shared\Core\Shared.Core.Bootstrap.pas"/>
         <DCCReference Include="src\Shared\Dom\DatabaseUpdater\Shared.Dom.DatabaseUpdater.CommandLineParser.pas"/>
         <DCCReference Include="src\Shared\Inf\Database\Shared.Inf.Database.Connection.pas">
             <Form>damDb</Form>

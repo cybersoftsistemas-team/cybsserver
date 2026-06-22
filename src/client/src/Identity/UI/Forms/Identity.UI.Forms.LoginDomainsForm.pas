@@ -47,13 +47,12 @@ end;
 
 procedure TfrmLoginDomains.actOkExecute(Sender: TObject);
 begin
-  inherited;
   var LNode := trvDomains.Selected;
   if Assigned(LNode) and Assigned(LNode.Data) then
   begin
     FDomainId := PGUID(LNode.Data)^;
     FDomainName := LNode.Text;
-    Exit;
+    inherited;
   end;
   FDomainName := '';
   FDomainId := TGUID.Empty;

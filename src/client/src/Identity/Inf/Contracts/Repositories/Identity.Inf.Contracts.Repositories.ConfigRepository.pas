@@ -9,7 +9,7 @@ uses
 
 type
   IConfigRepository = interface(IRepository<TConfigEntity>)
-    ['{B997FB53-559C-4E62-A7F9-D8308BB2F032}']
+    ['{55755DA7-BF71-4131-B042-AE82B98DD756}']
     function GetConfig: TConfigEntity;
   end;
 
