@@ -133,6 +133,7 @@ begin
       FDatabaseConfig.ConnectionName := damLogin.mtbCNSName.AsString;
       FDatabaseConfig.ConnectionString := damLogin.mtbCNSConnectionString.AsString;
       FDatabaseConfig.ApplyUpdates;
+      grdConn.Refresh;
     except
       on E: Exception do
       begin
@@ -211,9 +212,9 @@ end;
 procedure TfrmLoginOptions.grdConnDrawColumnCell(Sender: TObject; ACol, ARow:
     Integer; Column: TUniDBGridColumn; Attribs: TUniCellAttribs);
 begin
-  var LId1 := FDatabaseConfig.Id;
-  var LId2 := grdConn.DataSource.DataSet.FieldByName('Id').AsGuid;
-  Attribs.Font.Style := if IsEqualGUID(LId1, LId2) then Attribs.Font.Style + [TFontStyle.fsBold] else Attribs.Font.Style - [TFontStyle.fsBold];
+  var LDatabaseConfigId := FDatabaseConfig.Id;
+  var LGrdConnId := grdConn.DataSource.DataSet.FieldByName('Id').AsGuid;
+  Attribs.Font.Style := if IsEqualGUID(LDatabaseConfigId, LGrdConnId) then Attribs.Font.Style + [TFontStyle.fsBold] else Attribs.Font.Style - [TFontStyle.fsBold];
 end;
 
 procedure TfrmLoginOptions.TestConnection;

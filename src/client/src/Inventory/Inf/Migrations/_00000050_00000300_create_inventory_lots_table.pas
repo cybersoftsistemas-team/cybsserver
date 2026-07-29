@@ -1,4 +1,4 @@
-unit _00000050_00000300__create_inventory_lots_table;
+unit _00000050_00000300_create_inventory_lots_table;
 
 interface
 
